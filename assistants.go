@@ -9,7 +9,7 @@ import (
 // ── AI assistants ────────────────────────────────────────────────────────
 
 // assistantMinTimeout is the least per-attempt timeout of an AI assistant
-// call: answers take 10-90 s.
+// call: answers take 10-120 s.
 const assistantMinTimeout = 120 * time.Second
 
 // isAssistant reports whether endpoint is an AI assistant endpoint.
@@ -28,14 +28,14 @@ func isAssistant(e Endpoint) bool {
 //
 // The AI assistant methods are billed even when the response is lost, so
 // they are retried only on 429 (failed, refused and empty answers are free),
-// and their per-attempt timeout is at least 120 s: answers take 10-90 s.
+// and their per-attempt timeout is at least 120 s: answers take 10-120 s.
 // With Format "markdown" only Markdown (and Request.Prompt) is filled in.
 func (c *Client) ChatGPT(ctx context.Context, p ChatGPTParams, opts ...RequestOption) (*AssistantResponse, error) {
 	return c.assistant(ctx, EndpointChatGPT, p.Prompt, p, opts)
 }
 
 // Gemini asks Google Gemini as a logged-out user: the answer with the
-// sources it grounded on (grounded answers take 40-90 s). 3 credits. See
+// sources it grounded on (grounded answers take 40-120 s). 3 credits. See
 // [Client.ChatGPT] for retries, timeouts and Markdown.
 func (c *Client) Gemini(ctx context.Context, p AssistantParams, opts ...RequestOption) (*AssistantResponse, error) {
 	return c.assistant(ctx, EndpointGemini, p.Prompt, p, opts)
