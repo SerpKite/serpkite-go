@@ -157,7 +157,7 @@ type SearchParams struct {
 	// a page is a block of up to 100 images and Num (default all) is how many
 	// of them to return.
 	Num int `json:"num,omitempty"`
-	// Page is 1-10.
+	// Page is 1-10. Google web search ends at page 3 (Meta.DepthLimited).
 	Page int `json:"page,omitempty"`
 	// Time limits results to the last hour, day, week, month or year.
 	Time string `json:"time,omitempty"`
@@ -270,7 +270,8 @@ type RankParams struct {
 	Q string `json:"q"`
 	// Domain to find, e.g. "example.com" (subdomains match; required).
 	Domain string `json:"domain"`
-	// Num is 10, 20, 30, 50 or 100 (default).
+	// Num is 10, 20, 30, 50 or 100 (default). Google shows about 30 at most
+	// (Meta.DepthLimited).
 	Num      int    `json:"num,omitempty"`
 	Country  string `json:"country,omitempty"`
 	Language string `json:"language,omitempty"`
@@ -297,6 +298,10 @@ type Meta struct {
 	// MissingPages lists pages of a num above 10 that could not be retrieved.
 	// Without it, a short result is all Google returned.
 	MissingPages []int `json:"missing_pages,omitempty"`
+	// DepthLimited is true when Google asked to sign in instead of showing
+	// the next results page: since 2026-12-16 web search stops after 3 pages
+	// (about 30 results). There may be more results SerpKite can't see.
+	DepthLimited bool `json:"depth_limited,omitempty"`
 	// SimilarResultsHidden is true when Google hid results very similar to
 	// those shown and ended the results early.
 	SimilarResultsHidden bool `json:"similar_results_hidden,omitempty"`

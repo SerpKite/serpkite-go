@@ -130,7 +130,7 @@ vertical-specific extras and `Meta` (`RequestID`, `CreditsUsed`, `Cached`, `Late
 | `Do` | any path | method, path, body, out | `*ResponseInfo` |
 
 `SearchParams` fields: `Q` (required), `Country` (default `us`), `Language` (default `en`),
-`Location`, `UULE`, `LL`, `Num` (10, or 100 for the depth bundle), `Page` (1-10), `Time`
+`Location`, `UULE`, `LL`, `Num` (10, up to 100 for depth; Google web search shows about 30), `Page` (1-10), `Time`
 (`hour`|`day`|`week`|`month`|`year`), `TBS`, `Device`, `Safe`, `Autocorrect`, `Format`, `Fields`,
 `IncludeContent` (0-5), `Ads`, `MaxAge`, `Engine` (see
 [Search engines & fallback](#search-engines--fallback)), `IncludeAnswer` (search and news, see
@@ -477,7 +477,7 @@ answer as one `serpkite.MonitorAnswer` (`Text`, `Markdown`, `Sources`, `NewSourc
 in earlier runs), `SearchQueries`, `Products` and, with `Track`, `Mentions`); unmarshal it from
 `run.Results[0]` or the webhook's `NewResults[0]`. Its webhook carries `Prompt` instead of `Q`.
 
-Each search run costs what its search costs (1 credit per 10 results, `num` 100 is 7; empty and failed runs are free) and reports only results
+Each search run costs what its search costs (1 credit per 10 results, at most 3 on Google web search; empty and failed runs are free) and reports only results
 it hasn't seen before: as a signed `monitor.results` webhook (`serpkite.MonitorResultsEvent`; dedupe
 retries on `RunID`) and in `Runs`. A monitor pauses itself after 10 failed runs in a row; `Update`
 with `Active: serpkite.Bool(true)` resumes it, and `WebhookURL: serpkite.String("")` removes the

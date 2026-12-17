@@ -24,7 +24,7 @@ import (
 )
 
 // Version is the SDK version, sent in the User-Agent.
-const Version = "0.10.0"
+const Version = "0.11.0"
 
 // DefaultBaseURL is the production API.
 const DefaultBaseURL = "https://api.serpkite.com"
@@ -264,7 +264,8 @@ func (c *Client) Webpage(ctx context.Context, p WebpageParams, opts ...RequestOp
 	return &out, nil
 }
 
-// Rank finds the position of a domain for a keyword in the top Num results (default 100).
+// Rank finds the position of a domain for a keyword in the top Num results (default 100;
+// Google shows about 30 at most, see Meta.DepthLimited).
 func (c *Client) Rank(ctx context.Context, p RankParams, opts ...RequestOption) (*RankResponse, error) {
 	return post[RankResponse](ctx, c, "/v1/rank", p, opts)
 }
